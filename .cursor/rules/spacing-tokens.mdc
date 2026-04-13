@@ -1,0 +1,45 @@
+---
+description: Where We Fly spacing tokens — margins, padding, gaps; rounding; exceptions
+alwaysApply: true
+---
+
+# Spacing tokens (mandatory)
+
+Source: [Where We Fly — Spacing](https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-43077) (Figma node `21:43077`). Token definitions live in `src/index.css` (`@theme` `--spacing-*`) and `src/tokens/spacing.ts`.
+
+## Rules
+
+- For **margin**, **padding**, **gap** (`gap`, `gap-x`, `gap-y`), `space-x-*` / `space-y-*`, and any layout spacing **between** elements (horizontal or vertical), use **only** the scale below — via Tailwind spacing utilities whose key matches the token suffix (e.g. design token **spacing-400** → `p-400`, `mt-400`, `gap-200`, `py-150`).
+- Do **not** use raw pixel/rem values for those properties (no `p-[30px]`, `m-[13px]`, `gap-[18px]`, arbitrary `16px` for padding/margin/gap when a token exists).
+- **Rounding:** If a measurement from Figma or spec is not on the scale, round to the **nearest** token (e.g. 30px → **spacing-400** / 32px → `p-400` or `gap-400`). Use `nearestSpacingToken()` in `src/tokens/spacing.ts` when computing from numeric values.
+- **Exceptions (overrides allowed):**
+  - **`width: auto`** (or height auto) driven layouts where spacing is not a fixed choice.
+  - **`spacing-inbetween`** (or equivalent layout parameter): when the design explicitly defines fluid / between-item spacing, that value may diverge from the discrete tokens.
+
+## Token → px (16px rem root)
+
+| Token        | px   | Typical Tailwind examples      |
+| ------------ | ---- | ------------------------------ |
+| spacing-000  | 0    | `p-000`, `m-000`, `gap-000`    |
+| spacing-025  | 2    | `p-025`, `gap-025`             |
+| spacing-050  | 4    | `p-050`, `gap-050`             |
+| spacing-100  | 8    | `p-100`, `gap-100`             |
+| spacing-150  | 12   | `p-150`, `gap-150`             |
+| spacing-200  | 16   | `p-200`, `gap-200`             |
+| spacing-300  | 24   | `p-300`, `gap-300`             |
+| spacing-400  | 32   | `p-400`, `gap-400`             |
+| spacing-500  | 40   | `p-500`, `gap-500`             |
+| spacing-600  | 48   | `p-600`, `gap-600`             |
+| spacing-800  | 64   | `p-800`, `gap-800`             |
+| spacing-1000 | 80   | `p-1000`, `gap-1000`           |
+| spacing-1200 | 96   | `p-1200`, `gap-1200`           |
+| spacing-1600 | 128  | `p-1600`, `gap-1600`           |
+| spacing-2000 | 160  | `p-2000`, `gap-2000`           |
+
+## Figma legacy blocks (`$spacing-02` … `$spacing-13`)
+
+Square “block” sizes in the file map to the **same px** as the row above, e.g. 4px → **spacing-050**, 32px → **spacing-400**, 160px → **spacing-2000**. Prefer the **spacing-*** token names in code.
+
+## Inline `style` / JS
+
+Use `var(--spacing-400)` only if Tailwind cannot express the rule; variables are emitted from the same `@theme` keys.

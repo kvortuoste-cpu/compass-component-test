@@ -1,0 +1,41 @@
+---
+description: When adding a Figma component link, implement the component, variant matrix page, route, and home nav.
+globs: src/**/*.tsx
+alwaysApply: false
+---
+
+# Figma component → app wiring (compass-component-test)
+
+When a **new Figma link** (file key + `node-id`) is introduced for a UI component in this project, do **all** of the following unless the user opts out.
+
+## 1. Component + context
+
+- Implement the component under `src/components/` (e.g. `MyComponent.tsx`) using Figma output: match patterns in `Button.tsx`, `TextLink.tsx`, or `Dropdown.tsx` (named export + props type, flatten design tokens to literals for Tailwind, `import type { ReactNode }` where needed). For margin, padding, and gaps between elements, follow **spacing-tokens** (always-on project rule) and round off-scale values to the nearest token. For headings, body copy, inline links, and label chrome, follow **typography-tokens** (`src/styles/typography-tokens.css` and `src/tokens/typography.ts`).
+- Pull design context from the linked node; use `disableCodeConnect: true` on Figma MCP `get_design_context` when Code Connect prompts.
+- Keep **no long-form Figma documentation** in the UI; short matrix captions only.
+
+## 2. Variant matrix (shared with “All variants”)
+
+- In `src/pages/variantMatrices.tsx`: add column/state config and a `*VariantsMatrix()` function that renders the same table used elsewhere.
+- Re-export the matrix from there so **one source** feeds both the dedicated page and `ComponentsPage`.
+
+## 3. Dedicated variants page + route
+
+- Add `src/pages/<Name>Page.tsx` using `ComponentShowcaseLayout` (title, one-line description, section with `<Name>VariantsMatrix />`).
+- Register the route in `src/App.tsx` (`<Route path="/kebab-case" element={<NamePage />} />`).
+- Append the page to the `NAV` array in `src/pages/ComponentShowcaseLayout.tsx` so every showcase page links to it.
+
+## 4. Home + other entry points
+
+- In `src/App.tsx` **Home**: add a prominent `<Link>` to the new path (same order as other component links: after Button / All variants, grouped with Text link / Dropdown / Checkbox / Radio style).
+- In `src/pages/ComponentsPage.tsx`: add a section for the new matrix (with `id` for deep links if useful) and an “Open … page” `<Link>` to the dedicated route.
+- In `src/pages/ButtonPage.tsx`: add the same nav `<Link>` in the header for parity.
+
+## 5. Verify
+
+- Run `npm run build` before finishing.
+
+## Naming
+
+- Route paths: **kebab-case** (`/text-links`, `/dropdown`).
+- Page component: **PascalCase** + `Page` suffix (`TextLinkPage`).

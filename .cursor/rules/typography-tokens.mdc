@@ -1,0 +1,42 @@
+---
+description: Where We Fly typography — headings, paragraphs, hyperlinks, labels; mandatory tokens
+alwaysApply: true
+---
+
+# Typography tokens (mandatory)
+
+Single stylesheet: `src/styles/typography-tokens.css`. Type helpers: `src/tokens/typography.ts`.
+
+| System | Figma |
+| ------ | ----- |
+| Headings | [21-43451](https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-43451) |
+| Paragraphs | [21-43954](https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-43954) |
+| Hyperlinks | [21-44391](https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-44391) |
+| Labels | [21-44180](https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-44180) |
+
+## Headings
+
+- `<h1>`–`<h6>` and title-like UI must use **`heading-h1` … `heading-h6-semi`** or the matching **`--heading-*`** variables (see stylesheet).
+- Do not replace with ad-hoc `text-*` / arbitrary font sizes for those roles.
+- **Semi** rows = weight **500** (`h3-semi`, `h4-semi`, …). Breakpoints are baked in: mobile → tablet `768px` → desktop `1024px`.
+- In flex/toolbars, add **`mb-000`** to clear default heading margin-bottom.
+
+## Paragraphs (body copy)
+
+- Use **`paragraph-default`** (md on mobile, lg from tablet up), **`paragraph-xl`**, **`paragraph-lg`**, **`paragraph-md`**, or **`paragraph-sm`** — not raw `text-sm` / `text-base` for body blocks.
+- Figma does **not** bake margin-after into paragraph styles; stack with line-height, list utilities, or **spacing-tokens** for space between blocks.
+- Lists: wrap stacked list content in **`paragraph-list-xl`** / **`paragraph-list-lg`** / **`paragraph-list-md`** / **`paragraph-list-sm`** (column flex + tokenized row gap).
+
+## Hyperlinks (inline)
+
+- Use **`hyperlink-{xl|lg|md|sm}-{bold|medium}`** (e.g. `hyperlink-lg-bold`) inside paragraph copy. These set **AC Nord Text**, **underline**, **`--color-text-link`** (`#1460aa`).
+- **XL** link scales to full XL at **`1024px`+**; below that matches LG metrics. Choose size to match the surrounding paragraph tier.
+
+## Labels (buttons, nav, chrome)
+
+- Use **`label-{xl|lg|md|sm|xs}-{regular|semi|bold}`** (e.g. `label-md-semi`) for UI chrome — **not** for emphasis inside paragraphs.
+- **XL** label uses full XL size at **`1024px`+**; below uses LG-sized metrics until then.
+
+## TypeScript
+
+`headingClass`, `paragraphClass`, `paragraphListClass`, `hyperlinkClass`, `labelClass` in `src/tokens/typography.ts`.

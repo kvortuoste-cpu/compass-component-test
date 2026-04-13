@@ -1,0 +1,685 @@
+/**
+ * Where We Fly — typography tokens (headings, paragraphs, hyperlinks, labels)
+ *
+ * - Headings: node 21-43451
+ * - Paragraphs: node 21-43954
+ * - Hyperlinks: node 21-44391
+ * - Labels: node 21-44180
+ *
+ * Breakpoints (min-width): mobile default, tablet 768px, desktop 1024px.
+ * Headings: AC Nord Display (H1–H2), AC Nord Text (H3–H6). H2 weight 500.
+ */
+
+:root {
+  --font-heading-display: 'AC Nord Display', 'Helvetica Neue', helvetica, arial, sans-serif;
+  --font-heading-text: 'AC Nord Text', 'Helvetica Neue', helvetica, arial, sans-serif;
+  --color-text-link: #1460aa;
+
+  /* Paragraph list row gaps — node 21:43954 */
+  --paragraph-xl-list-gap: 9px;
+  --paragraph-lg-list-gap: 8px;
+  --paragraph-md-list-gap: 7px;
+  --paragraph-sm-list-gap: 6px;
+
+  /* —— H1 —— */
+  --heading-h1-mobile-font-size: 2.5rem;
+  --heading-h1-mobile-line-height: 2.5rem;
+  --heading-h1-mobile-font-weight: 700;
+  --heading-h1-mobile-margin-bottom: 2.5rem;
+  --heading-h1-tablet-font-size: 3rem;
+  --heading-h1-tablet-line-height: 3rem;
+  --heading-h1-tablet-font-weight: 700;
+  --heading-h1-tablet-margin-bottom: 3rem;
+  --heading-h1-desktop-font-size: 4rem;
+  --heading-h1-desktop-line-height: 4rem;
+  --heading-h1-desktop-font-weight: 700;
+  --heading-h1-desktop-margin-bottom: 4rem;
+
+  /* —— H2 (medium weight) —— */
+  --heading-h2-mobile-font-size: 2rem;
+  --heading-h2-mobile-line-height: 2rem;
+  --heading-h2-mobile-font-weight: 500;
+  --heading-h2-mobile-margin-bottom: 2rem;
+  --heading-h2-tablet-font-size: 2.5rem;
+  --heading-h2-tablet-line-height: 2.5rem;
+  --heading-h2-tablet-font-weight: 500;
+  --heading-h2-tablet-margin-bottom: 2.5rem;
+  --heading-h2-desktop-font-size: 3rem;
+  --heading-h2-desktop-line-height: 3rem;
+  --heading-h2-desktop-font-weight: 500;
+  --heading-h2-desktop-margin-bottom: 3rem;
+
+  /* —— H3 bold —— */
+  --heading-h3-mobile-font-size: 1.5rem;
+  --heading-h3-mobile-line-height: 2rem;
+  --heading-h3-mobile-font-weight: 700;
+  --heading-h3-mobile-margin-bottom: 1.5rem;
+  --heading-h3-tablet-font-size: 2rem;
+  --heading-h3-tablet-line-height: 2.5rem;
+  --heading-h3-tablet-font-weight: 700;
+  --heading-h3-tablet-margin-bottom: 2rem;
+  --heading-h3-desktop-font-size: 2.5rem;
+  --heading-h3-desktop-line-height: 3rem;
+  --heading-h3-desktop-font-weight: 700;
+  --heading-h3-desktop-margin-bottom: 2.5rem;
+
+  /* —— H3 semi —— */
+  --heading-h3-semi-mobile-font-size: 1.5rem;
+  --heading-h3-semi-mobile-line-height: 2rem;
+  --heading-h3-semi-mobile-font-weight: 500;
+  --heading-h3-semi-mobile-margin-bottom: 1.5rem;
+  --heading-h3-semi-tablet-font-size: 2rem;
+  --heading-h3-semi-tablet-line-height: 2.5rem;
+  --heading-h3-semi-tablet-font-weight: 500;
+  --heading-h3-semi-tablet-margin-bottom: 2rem;
+  --heading-h3-semi-desktop-font-size: 2.5rem;
+  --heading-h3-semi-desktop-line-height: 3rem;
+  --heading-h3-semi-desktop-font-weight: 500;
+  --heading-h3-semi-desktop-margin-bottom: 2.5rem;
+
+  /* —— H4 bold —— */
+  --heading-h4-mobile-font-size: 1.25rem;
+  --heading-h4-mobile-line-height: 1.75rem;
+  --heading-h4-mobile-font-weight: 700;
+  --heading-h4-mobile-margin-bottom: 1.25rem;
+  --heading-h4-tablet-font-size: 1.75rem;
+  --heading-h4-tablet-line-height: 2rem;
+  --heading-h4-tablet-font-weight: 700;
+  --heading-h4-tablet-margin-bottom: 1.75rem;
+  --heading-h4-desktop-font-size: 2rem;
+  --heading-h4-desktop-line-height: 2.5rem;
+  --heading-h4-desktop-font-weight: 700;
+  --heading-h4-desktop-margin-bottom: 2rem;
+
+  /* —— H4 semi —— */
+  --heading-h4-semi-mobile-font-size: 1.25rem;
+  --heading-h4-semi-mobile-line-height: 1.75rem;
+  --heading-h4-semi-mobile-font-weight: 500;
+  --heading-h4-semi-mobile-margin-bottom: 1.25rem;
+  --heading-h4-semi-tablet-font-size: 1.75rem;
+  --heading-h4-semi-tablet-line-height: 2rem;
+  --heading-h4-semi-tablet-font-weight: 500;
+  --heading-h4-semi-tablet-margin-bottom: 1.75rem;
+  --heading-h4-semi-desktop-font-size: 2rem;
+  --heading-h4-semi-desktop-line-height: 2.5rem;
+  --heading-h4-semi-desktop-font-weight: 500;
+  --heading-h4-semi-desktop-margin-bottom: 2rem;
+
+  /* —— H5 bold —— */
+  --heading-h5-mobile-font-size: 1.125rem;
+  --heading-h5-mobile-line-height: 1.5rem;
+  --heading-h5-mobile-font-weight: 700;
+  --heading-h5-mobile-margin-bottom: 1.125rem;
+  --heading-h5-tablet-font-size: 1.25rem;
+  --heading-h5-tablet-line-height: 1.75rem;
+  --heading-h5-tablet-font-weight: 700;
+  --heading-h5-tablet-margin-bottom: 1.25rem;
+  --heading-h5-desktop-font-size: 1.5rem;
+  --heading-h5-desktop-line-height: 2rem;
+  --heading-h5-desktop-font-weight: 700;
+  --heading-h5-desktop-margin-bottom: 1.5rem;
+
+  /* —— H5 semi —— */
+  --heading-h5-semi-mobile-font-size: 1.125rem;
+  --heading-h5-semi-mobile-line-height: 1.5rem;
+  --heading-h5-semi-mobile-font-weight: 500;
+  --heading-h5-semi-mobile-margin-bottom: 1.125rem;
+  --heading-h5-semi-tablet-font-size: 1.25rem;
+  --heading-h5-semi-tablet-line-height: 1.75rem;
+  --heading-h5-semi-tablet-font-weight: 500;
+  --heading-h5-semi-tablet-margin-bottom: 1.25rem;
+  --heading-h5-semi-desktop-font-size: 1.5rem;
+  --heading-h5-semi-desktop-line-height: 2rem;
+  --heading-h5-semi-desktop-font-weight: 500;
+  --heading-h5-semi-desktop-margin-bottom: 1.5rem;
+
+  /* —— H6 bold —— */
+  --heading-h6-mobile-font-size: 1rem;
+  --heading-h6-mobile-line-height: 1.25rem;
+  --heading-h6-mobile-font-weight: 700;
+  --heading-h6-mobile-margin-bottom: 1rem;
+  --heading-h6-tablet-font-size: 1.125rem;
+  --heading-h6-tablet-line-height: 1.5rem;
+  --heading-h6-tablet-font-weight: 700;
+  --heading-h6-tablet-margin-bottom: 1.125rem;
+  --heading-h6-desktop-font-size: 1.25rem;
+  --heading-h6-desktop-line-height: 1.5rem;
+  --heading-h6-desktop-font-weight: 700;
+  --heading-h6-desktop-margin-bottom: 1.25rem;
+
+  /* —— H6 semi —— */
+  --heading-h6-semi-mobile-font-size: 1rem;
+  --heading-h6-semi-mobile-line-height: 1.25rem;
+  --heading-h6-semi-mobile-font-weight: 500;
+  --heading-h6-semi-mobile-margin-bottom: 1rem;
+  --heading-h6-semi-tablet-font-size: 1.125rem;
+  --heading-h6-semi-tablet-line-height: 1.5rem;
+  --heading-h6-semi-tablet-font-weight: 500;
+  --heading-h6-semi-tablet-margin-bottom: 1.125rem;
+  --heading-h6-semi-desktop-font-size: 1.25rem;
+  --heading-h6-semi-desktop-line-height: 1.5rem;
+  --heading-h6-semi-desktop-font-weight: 500;
+  --heading-h6-semi-desktop-margin-bottom: 1.25rem;
+}
+
+@layer components {
+  .heading-h1 {
+    font-family: var(--font-heading-display);
+    font-size: var(--heading-h1-mobile-font-size);
+    line-height: var(--heading-h1-mobile-line-height);
+    font-weight: var(--heading-h1-mobile-font-weight);
+    margin-bottom: var(--heading-h1-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h2 {
+    font-family: var(--font-heading-display);
+    font-size: var(--heading-h2-mobile-font-size);
+    line-height: var(--heading-h2-mobile-line-height);
+    font-weight: var(--heading-h2-mobile-font-weight);
+    margin-bottom: var(--heading-h2-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h3 {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h3-mobile-font-size);
+    line-height: var(--heading-h3-mobile-line-height);
+    font-weight: var(--heading-h3-mobile-font-weight);
+    margin-bottom: var(--heading-h3-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h3-semi {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h3-semi-mobile-font-size);
+    line-height: var(--heading-h3-semi-mobile-line-height);
+    font-weight: var(--heading-h3-semi-mobile-font-weight);
+    margin-bottom: var(--heading-h3-semi-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h4 {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h4-mobile-font-size);
+    line-height: var(--heading-h4-mobile-line-height);
+    font-weight: var(--heading-h4-mobile-font-weight);
+    margin-bottom: var(--heading-h4-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h4-semi {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h4-semi-mobile-font-size);
+    line-height: var(--heading-h4-semi-mobile-line-height);
+    font-weight: var(--heading-h4-semi-mobile-font-weight);
+    margin-bottom: var(--heading-h4-semi-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h5 {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h5-mobile-font-size);
+    line-height: var(--heading-h5-mobile-line-height);
+    font-weight: var(--heading-h5-mobile-font-weight);
+    margin-bottom: var(--heading-h5-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h5-semi {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h5-semi-mobile-font-size);
+    line-height: var(--heading-h5-semi-mobile-line-height);
+    font-weight: var(--heading-h5-semi-mobile-font-weight);
+    margin-bottom: var(--heading-h5-semi-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h6 {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h6-mobile-font-size);
+    line-height: var(--heading-h6-mobile-line-height);
+    font-weight: var(--heading-h6-mobile-font-weight);
+    margin-bottom: var(--heading-h6-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  .heading-h6-semi {
+    font-family: var(--font-heading-text);
+    font-size: var(--heading-h6-semi-mobile-font-size);
+    line-height: var(--heading-h6-semi-mobile-line-height);
+    font-weight: var(--heading-h6-semi-mobile-font-weight);
+    margin-bottom: var(--heading-h6-semi-mobile-margin-bottom);
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 768px) {
+    .heading-h1 {
+      font-size: var(--heading-h1-tablet-font-size);
+      line-height: var(--heading-h1-tablet-line-height);
+      font-weight: var(--heading-h1-tablet-font-weight);
+      margin-bottom: var(--heading-h1-tablet-margin-bottom);
+    }
+
+    .heading-h2 {
+      font-size: var(--heading-h2-tablet-font-size);
+      line-height: var(--heading-h2-tablet-line-height);
+      font-weight: var(--heading-h2-tablet-font-weight);
+      margin-bottom: var(--heading-h2-tablet-margin-bottom);
+    }
+
+    .heading-h3 {
+      font-size: var(--heading-h3-tablet-font-size);
+      line-height: var(--heading-h3-tablet-line-height);
+      font-weight: var(--heading-h3-tablet-font-weight);
+      margin-bottom: var(--heading-h3-tablet-margin-bottom);
+    }
+
+    .heading-h3-semi {
+      font-size: var(--heading-h3-semi-tablet-font-size);
+      line-height: var(--heading-h3-semi-tablet-line-height);
+      font-weight: var(--heading-h3-semi-tablet-font-weight);
+      margin-bottom: var(--heading-h3-semi-tablet-margin-bottom);
+    }
+
+    .heading-h4 {
+      font-size: var(--heading-h4-tablet-font-size);
+      line-height: var(--heading-h4-tablet-line-height);
+      font-weight: var(--heading-h4-tablet-font-weight);
+      margin-bottom: var(--heading-h4-tablet-margin-bottom);
+    }
+
+    .heading-h4-semi {
+      font-size: var(--heading-h4-semi-tablet-font-size);
+      line-height: var(--heading-h4-semi-tablet-line-height);
+      font-weight: var(--heading-h4-semi-tablet-font-weight);
+      margin-bottom: var(--heading-h4-semi-tablet-margin-bottom);
+    }
+
+    .heading-h5 {
+      font-size: var(--heading-h5-tablet-font-size);
+      line-height: var(--heading-h5-tablet-line-height);
+      font-weight: var(--heading-h5-tablet-font-weight);
+      margin-bottom: var(--heading-h5-tablet-margin-bottom);
+    }
+
+    .heading-h5-semi {
+      font-size: var(--heading-h5-semi-tablet-font-size);
+      line-height: var(--heading-h5-semi-tablet-line-height);
+      font-weight: var(--heading-h5-semi-tablet-font-weight);
+      margin-bottom: var(--heading-h5-semi-tablet-margin-bottom);
+    }
+
+    .heading-h6 {
+      font-size: var(--heading-h6-tablet-font-size);
+      line-height: var(--heading-h6-tablet-line-height);
+      font-weight: var(--heading-h6-tablet-font-weight);
+      margin-bottom: var(--heading-h6-tablet-margin-bottom);
+    }
+
+    .heading-h6-semi {
+      font-size: var(--heading-h6-semi-tablet-font-size);
+      line-height: var(--heading-h6-semi-tablet-line-height);
+      font-weight: var(--heading-h6-semi-tablet-font-weight);
+      margin-bottom: var(--heading-h6-semi-tablet-margin-bottom);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .heading-h1 {
+      font-size: var(--heading-h1-desktop-font-size);
+      line-height: var(--heading-h1-desktop-line-height);
+      font-weight: var(--heading-h1-desktop-font-weight);
+      margin-bottom: var(--heading-h1-desktop-margin-bottom);
+    }
+
+    .heading-h2 {
+      font-size: var(--heading-h2-desktop-font-size);
+      line-height: var(--heading-h2-desktop-line-height);
+      font-weight: var(--heading-h2-desktop-font-weight);
+      margin-bottom: var(--heading-h2-desktop-margin-bottom);
+    }
+
+    .heading-h3 {
+      font-size: var(--heading-h3-desktop-font-size);
+      line-height: var(--heading-h3-desktop-line-height);
+      font-weight: var(--heading-h3-desktop-font-weight);
+      margin-bottom: var(--heading-h3-desktop-margin-bottom);
+    }
+
+    .heading-h3-semi {
+      font-size: var(--heading-h3-semi-desktop-font-size);
+      line-height: var(--heading-h3-semi-desktop-line-height);
+      font-weight: var(--heading-h3-semi-desktop-font-weight);
+      margin-bottom: var(--heading-h3-semi-desktop-margin-bottom);
+    }
+
+    .heading-h4 {
+      font-size: var(--heading-h4-desktop-font-size);
+      line-height: var(--heading-h4-desktop-line-height);
+      font-weight: var(--heading-h4-desktop-font-weight);
+      margin-bottom: var(--heading-h4-desktop-margin-bottom);
+    }
+
+    .heading-h4-semi {
+      font-size: var(--heading-h4-semi-desktop-font-size);
+      line-height: var(--heading-h4-semi-desktop-line-height);
+      font-weight: var(--heading-h4-semi-desktop-font-weight);
+      margin-bottom: var(--heading-h4-semi-desktop-margin-bottom);
+    }
+
+    .heading-h5 {
+      font-size: var(--heading-h5-desktop-font-size);
+      line-height: var(--heading-h5-desktop-line-height);
+      font-weight: var(--heading-h5-desktop-font-weight);
+      margin-bottom: var(--heading-h5-desktop-margin-bottom);
+    }
+
+    .heading-h5-semi {
+      font-size: var(--heading-h5-semi-desktop-font-size);
+      line-height: var(--heading-h5-semi-desktop-line-height);
+      font-weight: var(--heading-h5-semi-desktop-font-weight);
+      margin-bottom: var(--heading-h5-semi-desktop-margin-bottom);
+    }
+
+    .heading-h6 {
+      font-size: var(--heading-h6-desktop-font-size);
+      line-height: var(--heading-h6-desktop-line-height);
+      font-weight: var(--heading-h6-desktop-font-weight);
+      margin-bottom: var(--heading-h6-desktop-margin-bottom);
+    }
+
+    .heading-h6-semi {
+      font-size: var(--heading-h6-semi-desktop-font-size);
+      line-height: var(--heading-h6-semi-desktop-line-height);
+      font-weight: var(--heading-h6-semi-desktop-font-weight);
+      margin-bottom: var(--heading-h6-semi-desktop-margin-bottom);
+    }
+  }
+}
+
+/* —— Paragraphs (body copy) —— https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-43954 */
+@layer components {
+  /** Mobile default body = md; md+ = lg (desktop & tablet default). */
+  .paragraph-default {
+    font-family: var(--font-heading-text);
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 768px) {
+    .paragraph-default {
+      font-size: 1rem;
+      line-height: 1.375rem;
+    }
+  }
+
+  .paragraph-xl {
+    font-family: var(--font-heading-text);
+    font-weight: 400;
+    letter-spacing: 0;
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+
+  @media (min-width: 1024px) {
+    .paragraph-xl {
+      font-size: 1.125rem;
+      line-height: 1.5rem;
+    }
+  }
+
+  .paragraph-lg {
+    font-family: var(--font-heading-text);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+  }
+
+  .paragraph-md {
+    font-family: var(--font-heading-text);
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+
+  .paragraph-sm {
+    font-family: var(--font-heading-text);
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+
+  .paragraph-list-xl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--paragraph-xl-list-gap);
+  }
+
+  .paragraph-list-lg {
+    display: flex;
+    flex-direction: column;
+    gap: var(--paragraph-lg-list-gap);
+  }
+
+  .paragraph-list-md {
+    display: flex;
+    flex-direction: column;
+    gap: var(--paragraph-md-list-gap);
+  }
+
+  .paragraph-list-sm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--paragraph-sm-list-gap);
+  }
+}
+
+/* —— Hyperlinks (inline; use colour-text-link) —— https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-44391 */
+@layer components {
+  .hyperlink-xl-bold,
+  .hyperlink-xl-medium {
+    font-family: var(--font-heading-text);
+    letter-spacing: 0;
+    color: var(--color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+
+  .hyperlink-xl-bold {
+    font-weight: 700;
+  }
+
+  .hyperlink-xl-medium {
+    font-weight: 500;
+  }
+
+  @media (min-width: 1024px) {
+    .hyperlink-xl-bold,
+    .hyperlink-xl-medium {
+      font-size: 1.125rem;
+      line-height: 1.5rem;
+    }
+  }
+
+  .hyperlink-lg-bold,
+  .hyperlink-lg-medium {
+    font-family: var(--font-heading-text);
+    font-size: 1rem;
+    line-height: 1.375rem;
+    letter-spacing: 0;
+    color: var(--color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hyperlink-lg-bold {
+    font-weight: 700;
+  }
+
+  .hyperlink-lg-medium {
+    font-weight: 500;
+  }
+
+  .hyperlink-md-bold,
+  .hyperlink-md-medium {
+    font-family: var(--font-heading-text);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    color: var(--color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hyperlink-md-bold {
+    font-weight: 700;
+  }
+
+  .hyperlink-md-medium {
+    font-weight: 500;
+  }
+
+  .hyperlink-sm-bold,
+  .hyperlink-sm-medium {
+    font-family: var(--font-heading-text);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+    color: var(--color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hyperlink-sm-bold {
+    font-weight: 700;
+  }
+
+  .hyperlink-sm-medium {
+    font-weight: 500;
+  }
+}
+
+/* —— Labels (buttons, nav, chrome) —— https://www.figma.com/design/MtyZJYHTmOfzxQrpiHNJr8/Where-We-Fly?node-id=21-44180 */
+@layer components {
+  .label-xl-regular,
+  .label-xl-semi,
+  .label-xl-bold {
+    font-family: var(--font-heading-text);
+    letter-spacing: 0;
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+
+  .label-xl-regular {
+    font-weight: 400;
+  }
+
+  .label-xl-semi {
+    font-weight: 500;
+  }
+
+  .label-xl-bold {
+    font-weight: 700;
+  }
+
+  @media (min-width: 1024px) {
+    .label-xl-regular,
+    .label-xl-semi,
+    .label-xl-bold {
+      font-size: 1.125rem;
+      line-height: 1.25rem;
+    }
+  }
+
+  .label-lg-regular,
+  .label-lg-semi,
+  .label-lg-bold {
+    font-family: var(--font-heading-text);
+    font-size: 1rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+
+  .label-lg-regular {
+    font-weight: 400;
+  }
+
+  .label-lg-semi {
+    font-weight: 500;
+  }
+
+  .label-lg-bold {
+    font-weight: 700;
+  }
+
+  .label-md-regular,
+  .label-md-semi,
+  .label-md-bold {
+    font-family: var(--font-heading-text);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+  }
+
+  .label-md-regular {
+    font-weight: 400;
+  }
+
+  .label-md-semi {
+    font-weight: 500;
+  }
+
+  .label-md-bold {
+    font-weight: 700;
+  }
+
+  .label-sm-regular,
+  .label-sm-semi,
+  .label-sm-bold {
+    font-family: var(--font-heading-text);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+
+  .label-sm-regular {
+    font-weight: 400;
+  }
+
+  .label-sm-semi {
+    font-weight: 500;
+  }
+
+  .label-sm-bold {
+    font-weight: 700;
+  }
+
+  .label-xs-regular,
+  .label-xs-semi,
+  .label-xs-bold {
+    font-family: var(--font-heading-text);
+    font-size: 0.625rem;
+    line-height: 1rem;
+    letter-spacing: 0;
+  }
+
+  .label-xs-regular {
+    font-weight: 400;
+  }
+
+  .label-xs-semi {
+    font-weight: 500;
+  }
+
+  .label-xs-bold {
+    font-weight: 700;
+  }
+}

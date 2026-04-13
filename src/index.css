@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import './styles/typography-tokens.css';
+
+/* Where We Fly spacing — Figma node 21:43077 (Spacing documentation) */
+@theme {
+  --spacing-000: 0px;
+  --spacing-025: 0.125rem;
+  --spacing-050: 0.25rem;
+  --spacing-100: 0.5rem;
+  --spacing-150: 0.75rem;
+  --spacing-200: 1rem;
+  --spacing-300: 1.5rem;
+  --spacing-400: 2rem;
+  --spacing-500: 2.5rem;
+  --spacing-600: 3rem;
+  --spacing-800: 4rem;
+  --spacing-1000: 5rem;
+  --spacing-1200: 6rem;
+  --spacing-1600: 8rem;
+  --spacing-2000: 10rem;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'AC Nord Text',
+    'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+#root {
+  min-height: 100vh;
+}
